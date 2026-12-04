@@ -1,0 +1,43 @@
+{
+  "database": "RaisersEdge",
+  "tables": [
+    {
+      "name": "CONSTITUENT",
+      "description": "Donor/contact records",
+      "fields": [
+        {"name": "CONSTIT_ID", "type": "INT", "primary_key": true, "nullable": false},
+        {"name": "FIRST_NAME", "type": "VARCHAR(50)", "nullable": true},
+        {"name": "LAST_NAME", "type": "VARCHAR(100)", "nullable": false},
+        {"name": "EMAIL", "type": "VARCHAR(200)", "nullable": true},
+        {"name": "PHONE", "type": "VARCHAR(20)", "nullable": true},
+        {"name": "DATE_ADDED", "type": "DATETIME", "nullable": false}
+      ]
+    },
+    {
+      "name": "GIFT",
+      "description": "Donation/gift records",
+      "fields": [
+        {"name": "GIFT_ID", "type": "INT", "primary_key": true, "nullable": false},
+        {"name": "CONSTIT_ID", "type": "INT", "foreign_key": "CONSTITUENT.CONSTIT_ID", "nullable": false},
+        {"name": "GIFT_AMOUNT", "type": "DECIMAL(10,2)", "nullable": false},
+        {"name": "GIFT_DATE", "type": "DATE", "nullable": false},
+        {"name": "GIFT_TYPE", "type": "VARCHAR(50)", "nullable": true},
+        {"name": "CAMPAIGN_CODE", "type": "VARCHAR(20)", "nullable": true},
+        {"name": "NOTES", "type": "TEXT", "nullable": true}
+      ]
+    },
+    {
+      "name": "ADDRESS",
+      "description": "Mailing addresses for constituents",
+      "fields": [
+        {"name": "ADDRESS_ID", "type": "INT", "primary_key": true, "nullable": false},
+        {"name": "CONSTIT_ID", "type": "INT", "foreign_key": "CONSTITUENT.CONSTIT_ID", "nullable": false},
+        {"name": "ADDR_LINE1", "type": "VARCHAR(200)", "nullable": true},
+        {"name": "CITY", "type": "VARCHAR(100)", "nullable": true},
+        {"name": "STATE_CODE", "type": "CHAR(2)", "nullable": true},
+        {"name": "ZIP", "type": "VARCHAR(10)", "nullable": true},
+        {"name": "IS_PRIMARY", "type": "BIT", "nullable": false}
+      ]
+    }
+  ]
+}

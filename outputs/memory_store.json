@@ -1,0 +1,16 @@
+[
+  {
+    "timestamp": "2026-12-04T09:01:04.699057",
+    "type": "validation_failure",
+    "field": "Opportunity.StageName",
+    "description": "Required field 'StageName' not found in generated SQL for Opportunity.",
+    "resolution": "Add StageName to the INSERT statement for Opportunity."
+  },
+  {
+    "timestamp": "2026-12-04T09:01:04.700144",
+    "type": "validation_failure",
+    "field": "ADDRESS.CITY \u2192 npsp__Address__c.npsp__MailingCity__c",
+    "description": "Source VARCHAR(100) may truncate to target Text(40) for long city names.",
+    "resolution": "Add: LEFT(CITY, 40) in the SELECT clause."
+  }
+]

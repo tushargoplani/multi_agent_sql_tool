@@ -1,0 +1,19 @@
+source_table,source_field,source_type,target_object,target_field,target_type,transformation,notes
+CONSTITUENT,CONSTIT_ID,INT,Contact,Legacy_Constituent_ID__c,Text(20),CAST(CONSTIT_ID AS VARCHAR),Store RE ID for traceability
+CONSTITUENT,FIRST_NAME,VARCHAR(50),Contact,FirstName,Text(40),TRIM(FIRST_NAME),Direct map with trim
+CONSTITUENT,LAST_NAME,VARCHAR(100),Contact,LastName,Text(80),TRIM(LAST_NAME),Required in both systems
+CONSTITUENT,EMAIL,VARCHAR(200),Contact,Email,Email,LOWER(TRIM(EMAIL)),Normalize to lowercase
+CONSTITUENT,PHONE,VARCHAR(20),Contact,Phone,Phone,REGEXP_REPLACE(PHONE KEEP DIGITS),Strip non-numeric chars
+CONSTITUENT,DATE_ADDED,DATETIME,Contact,CreatedDate,DateTime,DATE_ADDED,Direct map
+GIFT,GIFT_ID,INT,Opportunity,Legacy_Gift_ID__c,Text(20),CAST(GIFT_ID AS VARCHAR),Store RE ID for traceability
+GIFT,GIFT_AMOUNT,DECIMAL(10,2),Opportunity,Amount,Currency(16,2),GIFT_AMOUNT,Direct map — compatible types
+GIFT,GIFT_DATE,DATE,Opportunity,CloseDate,Date,GIFT_DATE,Direct map
+GIFT,GIFT_TYPE,VARCHAR(50),Opportunity,Type,Text(50),COALESCE(GIFT_TYPE 'Unknown'),Handle nulls
+GIFT,CAMPAIGN_CODE,VARCHAR(20),Opportunity,CampaignId,Lookup(Campaign),LOOKUP_CAMPAIGN(CAMPAIGN_CODE),Requires campaign lookup
+GIFT,NOTES,TEXT,Opportunity,Description,LongTextArea,NOTES,Direct map
+ADDRESS,ADDRESS_ID,INT,npsp__Address__c,,,"NO MAPPING",No ID field in NPSP address; auto-generated
+ADDRESS,ADDR_LINE1,VARCHAR(200),npsp__Address__c,npsp__MailingStreet__c,Text(255),ADDR_LINE1,Direct map
+ADDRESS,CITY,VARCHAR(100),npsp__Address__c,npsp__MailingCity__c,Text(40),CITY,Potential truncation: 100 -> 40 chars
+ADDRESS,STATE_CODE,CHAR(2),npsp__Address__c,npsp__MailingState__c,Text(80),STATE_CODE,Source is 2-char code; target allows full name
+ADDRESS,ZIP,VARCHAR(10),npsp__Address__c,npsp__MailingPostalCode__c,Text(20),ZIP,Direct map
+ADDRESS,IS_PRIMARY,BIT,npsp__Address__c,npsp__Default_Address__c,Checkbox,CASE WHEN IS_PRIMARY=1 THEN TRUE ELSE FALSE END,BIT to Boolean conversion required

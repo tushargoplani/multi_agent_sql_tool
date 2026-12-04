@@ -1,0 +1,46 @@
+{
+  "platform": "Salesforce Nonprofit Cloud",
+  "objects": [
+    {
+      "name": "Contact",
+      "description": "Individual donor or volunteer record",
+      "fields": [
+        {"name": "Id", "type": "ID", "primary_key": true, "nullable": false},
+        {"name": "FirstName", "type": "Text(40)", "nullable": true},
+        {"name": "LastName", "type": "Text(80)", "nullable": false},
+        {"name": "Email", "type": "Email", "nullable": true},
+        {"name": "Phone", "type": "Phone", "nullable": true},
+        {"name": "CreatedDate", "type": "DateTime", "nullable": false},
+        {"name": "Legacy_Constituent_ID__c", "type": "Text(20)", "nullable": true, "note": "Custom field for RE cross-reference"}
+      ]
+    },
+    {
+      "name": "Opportunity",
+      "description": "Donation / gift record",
+      "fields": [
+        {"name": "Id", "type": "ID", "primary_key": true, "nullable": false},
+        {"name": "AccountId", "type": "Lookup(Account)", "nullable": false},
+        {"name": "Amount", "type": "Currency(16,2)", "nullable": false},
+        {"name": "CloseDate", "type": "Date", "nullable": false},
+        {"name": "StageName", "type": "Picklist", "nullable": false, "note": "Use 'Closed Won' for completed gifts"},
+        {"name": "Type", "type": "Text(50)", "nullable": true},
+        {"name": "CampaignId", "type": "Lookup(Campaign)", "nullable": true},
+        {"name": "Description", "type": "LongTextArea", "nullable": true},
+        {"name": "Legacy_Gift_ID__c", "type": "Text(20)", "nullable": true, "note": "Custom field for RE cross-reference"}
+      ]
+    },
+    {
+      "name": "npsp__Address__c",
+      "description": "NPSP address object",
+      "fields": [
+        {"name": "Id", "type": "ID", "primary_key": true, "nullable": false},
+        {"name": "npsp__Household_Account__c", "type": "Lookup(Account)", "nullable": false},
+        {"name": "npsp__MailingStreet__c", "type": "Text(255)", "nullable": true},
+        {"name": "npsp__MailingCity__c", "type": "Text(40)", "nullable": true},
+        {"name": "npsp__MailingState__c", "type": "Text(80)", "nullable": true},
+        {"name": "npsp__MailingPostalCode__c", "type": "Text(20)", "nullable": true},
+        {"name": "npsp__Default_Address__c", "type": "Checkbox", "nullable": false}
+      ]
+    }
+  ]
+}
